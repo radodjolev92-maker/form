@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Изберете отдел</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+  select, button { display: block; margin: 20px auto; padding: 10px; width: 80%; max-width: 400px; }
+</style>
+</head>
+<body>
+
+<h1>Изберете отдел</h1>
+<select id="department">
+  <option value="">--Изберете отдел--</option>
+  <option value="HR">Не ме интересува</option>
+  <option value="IT">Мрънкане</option>
+  <option value="Finance">Никой няма да види</option>
+</select>
+<button onclick="submitForm()">Изпрати</button>
+
+<button onclick="goBack()">Назад</button>
+
+<script>
+  function goBack() {
+    window.location.href = "partition.html"; // връща към избор на отдел
+  }
+</script>
+
+
+<script>
+  function submitForm() {
+    const dept = document.getElementById('department').value;
+    if(!dept) { alert("Моля, изберете отдел."); return; }
+
+    localStorage.setItem('department', dept);
+    window.location.href = "success.html";
+  }
+</script>
+
+</body>
+</html>

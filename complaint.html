@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Подайте оплакване</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+  textarea, button { display: block; margin: 20px auto; padding: 10px; width: 80%; max-width: 400px; }
+</style>
+</head>
+<body>
+
+<h1>Подайте вашето оплакване</h1>
+<textarea id="complaintText" placeholder="Напишете оплакването си тук..." rows="5"></textarea>
+<button onclick="nextPage()">Напред</button>
+
+<button onclick="goBack()">Назад</button>
+
+<script>
+  function goBack() {
+    window.location.href = "index.html"; // връща към началната страница
+  }
+</script>
+
+<script>
+  function nextPage() {
+    const complaint = document.getElementById('complaintText').value;
+    if(!complaint) { alert("Моля, въведете вашето оплакване."); return; }
+
+    localStorage.setItem('complaint', complaint);
+    window.location.href = "partition.html";
+  }
+</script>
+
+</body>
+</html>

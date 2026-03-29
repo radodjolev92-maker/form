@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Успешно изпратено</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+</style>
+</head>
+<body>
+
+<h1>Формата не беше изпратена!</h1>
+<p>Благодарим ви за подаденото оплакване, то не беше изпратено.</p>
+
+
+<button onclick="StartOver()">Начало</button>
+
+
+<script>
+  function StartOver() {
+    window.location.href = "index.html"; // връща към началната страница
+  }
+</script>
+
+<script>
+
+  // Опционално: показване на подадените данни
+  const complaint = localStorage.getItem('complaint');
+  const department = localStorage.getItem('department');
+
+  console.log("Оплакване:", complaint);
+  console.log("Отдел:", department);
+
+  // Ако искате да изчистите данните:
+  // localStorage.clear();
+</script>
+
+</body>
+</html>
